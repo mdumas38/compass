@@ -1,0 +1,68 @@
+IDEA: Crush Workspace Memory - artifact-first continuity layer
+Solve session continuity without surrendering authority to agents.
+User sits down, invokes Crush, resumes meaningful work immediately.
+Memory is explicit, inspectable, versioned, human-legible, reversible.
+
+KEEP: Crush consumes memory artifacts, not owns them
+The agent does not remember. The agent reads context.
+Memory is shared substrate between yesterday-you, today-you, and Crush.
+This is workspace memory, not agent memory.
+
+KEEP: Artifact sovereignty principle
+All memory lives in files the user can open, diff, and delete.
+Git is the primary persistence, rollback, and audit mechanism.
+Memory writes are never silent or automatic.
+
+KEEP: Determinism first for memory context
+Given the same workspace state, Crush produces the same reasoning context.
+Every memory artifact must be understandable without tooling.
+Readable at 2am test - no hidden state, no drift, no magic.
+
+KEEP: Why workspace memory beats agent memory
+Agent memory: opaque, drifts, agent-owned, hard to debug, magical.
+Workspace memory: inspectable, deterministic, user-owned, diffable, mechanical.
+Optimize for trust, clarity, leverage, and learning - not comfort or illusion.
+
+IDEA: WORKSPACE.md as primary re-entry ramp
+Single file, human-written, short (two pages max), intentionally updated.
+Sections: Current Objective, Active Threads, Current State, Open Questions, Next Actions, Last Session Summary.
+Crush always loads this file first. May summarize or propose edits, never modify without approval.
+
+IDEA: Memory ledger structure for narrative continuity
+memory/sessions/ - append-only daily records (What I Did, What Changed, Why It Matters, Notes for Tomorrow).
+memory/decisions/ - explicit durable decisions in YAML with id, date, reasoning, status.
+memory/constraints/ - machine-readable guardrails.
+memory/index.yaml - read-optimized summary for tools.
+
+TODO: Implement Crush workspace context loading
+crush --context workspace loads WORKSPACE.md, memory/index.yaml, last N sessions, relevant source via LSP.
+Named contexts allow different memory scopes.
+
+TODO: Implement explicit memory write commands
+crush remember triggers propose-diff-review-approve flow.
+No approval means no write. All changes written as artifacts.
+Tool-driven only, never implicit or inferred.
+
+KEEP: Day N+1 test as success criteria
+Open repo, read WORKSPACE.md, run crush --context workspace.
+Ask what was I doing and what should I do next.
+Crush answers using artifacts, not hallucinated memory.
+If this fails, the system has failed.
+
+KEEP: Explicit non-goals for v0
+No autonomous agent memory. No auto-write without approval.
+No long-term persona continuity. No embeddings or vector databases.
+No replacing Git history. No replacing human judgment.
+Future extensions must preserve artifact authority and explicit writes.
+
+TODO: Definition of done for v0
+Workspace loads correctly into Crush.
+Memory artifacts readable without tooling.
+No silent writes possible.
+User can resume work in under 5 minutes.
+System explainable end-to-end.
+
+KEEP: This is not a memory system
+It is a discipline enforced by tooling.
+Crush is the executor. Artifacts are the truth.
+You remain the authority. That is the point.

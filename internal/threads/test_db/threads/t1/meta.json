@@ -1,0 +1,20 @@
+{
+  "id": "t1",
+  "name": "Test Thread",
+  "description": "A test thread",
+  "status": "closed",
+  "created_at": "2026-01-22T08:45:26.977748-05:00",
+  "closed_at": "2026-01-22T08:45:26.979535-05:00",
+  "tags": [
+    "test"
+  ],
+  "category": "",
+  "intent": "Implement closed thread immutability",
+  "current_position": "Started",
+  "open_questions": [
+    "How to enforce immutability?"
+  ],
+  "next_action": "Write tests",
+  "blockers": [],
+  "group_id": ""
+}

@@ -1,0 +1,21 @@
+KEEP: Bubbles - standard TUI primitives
+Production-hardened component library for Bubble Tea.
+Spinner for async ops, table for candidates/inboxes, list for selectable queues.
+Viewport for long markdown/logs, progress for batch runs, key+help for discoverable controls.
+
+KEEP: Harmonica - spring animation for state transitions
+Tiny deterministic spring physics engine (damped harmonic oscillator).
+Animates cursor movement, progress changes, focus transitions, status states.
+Under-damped = energetic, critically damped = decisive, over-damped = cautious.
+
+KEEP: ntcharts - terminal charts for observability
+Full charting toolkit for Bubble Tea TUIs.
+Score distributions, ingestion volume over time, eval latency trends.
+Heatmaps for constraint scoring, sparklines for quick signal checks.
+Canvas as primitive - composable core pattern.
+
+KEEP: Charm ecosystem selection heuristic
+Need UI controls? Bubbles.
+Need motion with meaning? Harmonica.
+Need insight at a glance? ntcharts.
+MIT licensed, production-used, terminal-first, composable not magical.

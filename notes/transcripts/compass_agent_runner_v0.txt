@@ -1,0 +1,38 @@
+IDEA: Compass Agent Runner - intake control plane
+Deterministic execution harness between unstructured agent output and Compass.
+Formalizes the input boundary that currently relies on trust and manual judgment.
+Prevents judgment leakage where untrusted input bypasses explicit gates.
+
+KEEP: Algorithms that govern vs algorithms that decide
+Algorithms that decide replace judgment.
+Algorithms that govern structure preserve judgment.
+Agent Runner belongs to the second category.
+
+KEEP: Non-deterministic edges, deterministic core
+Non-deterministic creativity is acceptable at the edges.
+Determinism is mandatory at state transitions.
+This is a controller pattern, not an AI system.
+
+KEEP: Agents propose, runners validate, humans decide
+Agents propose. Runners decide validity. Humans decide value.
+All side effects are owned by the runner.
+No free-form text enters Compass storage.
+
+KEEP: Structure should scale, judgment should not
+Preserves human autonomy, prevents algorithmic drift.
+Allows agents without surrendering control.
+Keeps Compass small, legible, and trustworthy.
+
+TODO: Implement Agent Runner gate
+Schema validation, field normalization, canonicalization.
+Content-addressed IDs, deduplication.
+Append-only commit to Compass store.
+
+TODO: Agent Runner run reports
+Track what was proposed, accepted, rejected or skipped.
+Make validation errors explicit and repairable.
+
+KEEP: Agent Runner foundational rules
+All ingestion is append-only and idempotent.
+The system must be safe to re-run.
+Compatible with external agent frameworks (e.g., Letta).
