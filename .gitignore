@@ -32,3 +32,6 @@ go.sum.bak
 # Other
 .env
 .env.local
+notes/
+scripts/
+docs/
