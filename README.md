@@ -1,38 +1,39 @@
 # Compass: Reconciliation Engine for Raw Signal
 
-A control loop that transforms unstructured input into explicit, auditable decisions.
+Compass is a local-first Go CLI for turning raw notes, tasks, observations, and transcripts into explicit, auditable decisions.
 
-## Problem
+It is a small reference implementation of a control-plane pattern I use in production engineering work: make ambiguous state legible, evaluate it against explicit constraints, record the decision, and leave a trail that can be reviewed later.
 
-Unprocessed signal—transcripts, notes, files, observations—lacks structure. Without a systematic way to transform this into decisions, signal either gets lost or drives action implicitly. Compass exists to bridge this gap: ingest raw material, score candidates against constraints, record decisions with reasoning, and generate summaries for review.
+## Why this matters
 
-## How It Works
+Operational systems often fail quietly. Tickets, logs, pipeline outputs, human notes, and incident observations arrive as unstructured signal. If that signal is not reconciled into explicit state, decisions happen implicitly and become hard to audit.
+
+Compass demonstrates a simple loop for making that work reproducible:
+
+```text
+raw signal -> candidates -> evaluation -> decision -> report
+```
+
+The goal is not to automate judgment. The goal is to create a reliable path from messy input to clear, reviewable decisions.
+
+## What it demonstrates
+
+- Local-first workflow state stored as files
+- Explicit phase boundaries instead of hidden transitions
+- Constraint-driven evaluation rather than intuition-only triage
+- Immutable decision records with provenance
+- Reports that summarize what changed and why
+
+## How it works
 
 Compass implements a four-phase reconciliation loop:
 
 1. **Ingest** — Extract candidates from files, transcripts, or other input sources
 2. **Evaluate** — Score each candidate against explicit constraints and requirements
-3. **Decide** — Record human decisions with reasoning; possible outcomes are pass, keep, try, or watch
+3. **Decide** — Record human decisions with reasoning; possible outcomes are `pass`, `keep`, `try`, or `watch`
 4. **Report** — Generate summaries and statistics for the day or period
 
-Each phase produces structured, immutable records. Decisions reference their source candidates. All state is local, queryable, and inherently auditable.
-
-## Core Constraints / Invariants
-
-- **Policy-driven, not heuristic**: Evaluation follows explicit constraint definitions, not intuition or adaptive scoring
-- **Immutable decisions**: Once recorded, decisions cannot be modified—only queried, reported, or archived
-- **Explicit phase boundaries**: Candidates flow through defined phases; no implicit state transitions
-- **Local-first storage**: All data is stored locally (~/.compass/) and can be versioned, diffed, and audited
-- **No auto-ranking**: Evaluation generates scores; humans decide significance or priority
-
-## What This System Does NOT Do
-
-- Does NOT generate candidates; that responsibility belongs to input tools or the experimentation layer
-- Does NOT infer policy or constraints; these are external inputs
-- Does NOT rank or prioritize candidates by importance
-- Does NOT automatically archive or expire old decisions
-- Does NOT interface directly with external APIs or live systems
-- Does NOT make decisions on your behalf
+Each phase produces structured records. Decisions reference their source candidates. State is local, queryable, and inherently auditable.
 
 ## Usage
 
@@ -59,16 +60,37 @@ compass thread show THREAD-01
 compass thread link THREAD-01 --candidate CAND-001
 ```
 
-## Scope & Intent
+## Core constraints
 
-This is a reference implementation of a decision reconciliation control loop. It prioritizes clarity over scale, constraint enforcement over convenience, and explicit state over implicit workflows.
+- **Policy-driven, not heuristic** — evaluation follows explicit constraints
+- **Immutable decisions** — decisions are recorded, not rewritten
+- **Explicit phase boundaries** — candidates move through defined stages
+- **Local-first storage** — state lives under `~/.compass/`
+- **Human decision point** — Compass evaluates; humans decide significance and priority
 
-Compass is not intended as a universal task manager or decision engine for all scenarios. It is a starting point for understanding how to structure decision-making systems around explicit phases, auditable records, and constraint-driven evaluation.
+## What this system does not do
 
-Adapting this system to your own constraints requires understanding its design decisions, not just copying its structure. The code is available for inspection and modification; the patterns are the asset.
+- It does not generate candidates
+- It does not infer policy or constraints
+- It does not auto-rank priorities
+- It does not interface directly with external APIs or live systems
+- It does not make decisions on your behalf
 
----
+## Related control-plane projects
 
-**Status**: v0 (Production reference implementation)  
-**Storage**: `~/.compass/`  
-**Queries**: All queryable via CLI; all data is JSON
+Compass is part of a small set of reference implementations for diagnosable operational systems:
+
+- **Compass** — reconcile raw signal into auditable decisions
+- **Gate** — validate structured intent before mutation
+- **Warden** — enforce legitimacy and prune unauthorized state
+
+Together, they explore a production engineering idea: systems become easier to operate when state transitions, boundaries, and recovery paths are explicit.
+
+## Scope and status
+
+This is a v0 reference implementation. It prioritizes clarity over scale, constraint enforcement over convenience, and explicit state over implicit workflows.
+
+**Status:** v0 reference implementation  
+**Language:** Go  
+**Storage:** `~/.compass/`  
+**State format:** JSON
