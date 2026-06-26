@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 // Engine is the constraint evaluation engine

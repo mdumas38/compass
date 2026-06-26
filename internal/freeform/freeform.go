@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 // Capture creates an immutable record of raw input

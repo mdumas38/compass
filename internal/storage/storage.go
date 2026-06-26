@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 // Storage handles file-backed persistence for Compass

@@ -12,7 +12,7 @@ import (
 func TestClosedThreadImmutability(t *testing.T) {
 	// Setup
 	store := NewStore("test_db")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	// Create and initialize a thread with required fields
 	thread, err := manager.CreateThread("t1", "Test Thread", "A test thread", []string{"test"})
@@ -98,7 +98,7 @@ func TestClosedThreadImmutability(t *testing.T) {
 // TestClosedThreadRetainsClosedAt verifies closure timestamp is preserved
 func TestClosedThreadRetainsClosedAt(t *testing.T) {
 	store := NewStore("test_db")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	thread, err := manager.CreateThread("t2", "Test Thread 2", "Another test thread", []string{"test"})
 	if err != nil {
@@ -134,7 +134,7 @@ func TestClosedThreadRetainsClosedAt(t *testing.T) {
 // TestOpenThreadCanBeMutated verifies non-closed threads can still be updated
 func TestOpenThreadCanBeMutated(t *testing.T) {
 	store := NewStore("test_db")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	thread, err := manager.CreateThread("t3", "Test Thread 3", "Mutable test thread", []string{"test"})
 	if err != nil {
@@ -163,7 +163,7 @@ func TestOpenThreadCanBeMutated(t *testing.T) {
 // TestCreateThreadSchemaValid verifies new threads have valid Thread Definition v0 schema
 func TestCreateThreadSchemaValid(t *testing.T) {
 	store := NewStore("test_db_schema")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	thread, err := manager.CreateThread("t_schema", "New Thread", "Test schema", []string{})
 	if err != nil {
@@ -199,7 +199,7 @@ func TestCreateThreadSchemaValid(t *testing.T) {
 // TestCreateThreadPersistence verifies thread creation persists atomically
 func TestCreateThreadPersistence(t *testing.T) {
 	store := NewStore("test_db_persist")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	// Create a thread
 	thread, err := manager.CreateThread("t_persist", "Persist Thread", "Test persistence", []string{})
@@ -238,7 +238,7 @@ func TestCreateThreadPersistence(t *testing.T) {
 // TestCreateThreadWithCategorySchema verifies categorized threads also have valid schema
 func TestCreateThreadWithCategorySchema(t *testing.T) {
 	store := NewStore("test_db_category")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	cat := CategoryObjective
 	sub := SubcategoryCareer
@@ -275,7 +275,7 @@ func TestCreateThreadWithCategorySchema(t *testing.T) {
 // TestIDGenerationWithGaps verifies ID generation handles gaps correctly
 func TestIDGenerationWithGaps(t *testing.T) {
 	store := NewStore("test_db_idgen")
-	manager := NewManager(store, nil)
+	manager := NewManager(store)
 
 	// Create threads THREAD-01 through THREAD-05
 	for i := 1; i <= 5; i++ {

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 )
 
 func setupTestStorage(t *testing.T) (*storage.Storage, func()) {

@@ -3,7 +3,7 @@
 package threads
 
 import (
-	"github.com/kamiquasi/tools/compass/internal/threads"
+	"github.com/mdumas38/compass/internal/threads"
 )
 
 // Manager exposes Compass thread manager publicly.
@@ -90,5 +90,5 @@ func NewStore(baseDir string) *Store {
 // NewManager creates a new thread manager.
 func NewManager(store *Store, bus any) *Manager {
 	// Note: bus is any to avoid importing sentinel
-	return threads.NewManager(store, nil)
+	return threads.NewManager(store)
 }

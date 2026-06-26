@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/kamiquasi/tools/compass/internal/reconcile"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/reconcile"
+	"github.com/mdumas38/compass/internal/storage"
 	"github.com/spf13/cobra"
 )
 

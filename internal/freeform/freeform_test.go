@@ -3,7 +3,7 @@ package freeform
 import (
 	"testing"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 func TestCapture_Deterministic(t *testing.T) {
