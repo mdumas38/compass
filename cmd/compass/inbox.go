@@ -389,14 +389,15 @@ func (m InboxModel) loadCandidates() tea.Msg {
 
 func (m InboxModel) saveDecision(c *models.Candidate, value models.DecisionValue, note string) tea.Cmd {
 	return func() tea.Msg {
-		c.Decision = &models.Decision{
+		candidate := *c
+		candidate.Decision = &models.Decision{
 			Value:     value,
 			Note:      note,
 			DecidedAt: time.Now(),
 		}
-		c.Status = models.StatusDecided
+		candidate.Status = models.StatusDecided
 
-		if err := m.store.SaveCandidate(c); err != nil {
+		if err := m.store.SaveCandidate(&candidate); err != nil {
 			return decisionSaveFailedMsg{err: err}
 		}
 

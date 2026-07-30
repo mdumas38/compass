@@ -70,6 +70,10 @@ func TestInboxSaveDecisionReportsImmutableFailure(t *testing.T) {
 		t.Fatalf("saveDecision() error = %v, want ErrDecisionImmutable", failure.err)
 	}
 
+	if candidate.Decision == nil || candidate.Decision.Value != models.DecisionPass || candidate.Decision.Note != "Original" {
+		t.Errorf("candidate mutated after rejected save: %#v", candidate.Decision)
+	}
+
 	model, _ := newInboxModel(store).Update(failure)
 	if model.(InboxModel).statusMsg != "Decision failed: decision is immutable" {
 		t.Errorf("failure status = %q", model.(InboxModel).statusMsg)
