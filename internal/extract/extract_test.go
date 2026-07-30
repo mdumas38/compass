@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 func TestExtractFromFile_Markers(t *testing.T) {

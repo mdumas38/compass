@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 func testPolicy() *models.Policy {

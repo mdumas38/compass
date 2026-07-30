@@ -3,7 +3,7 @@
 package threads
 
 import (
-	"github.com/kamiquasi/tools/compass/internal/threads"
+	"github.com/mdumas38/compass/internal/threads"
 )
 
 // Manager exposes Compass thread manager publicly.
@@ -29,12 +29,12 @@ type ThreadStatus = threads.ThreadStatus
 
 // Thread status constants
 const (
-	ThreadActive            ThreadStatus = threads.ThreadActive
-	ThreadPausedWaiting     ThreadStatus = threads.ThreadPausedWaiting
+	ThreadActive              ThreadStatus = threads.ThreadActive
+	ThreadPausedWaiting       ThreadStatus = threads.ThreadPausedWaiting
 	ThreadPausedDeprioritized ThreadStatus = threads.ThreadPausedDeprioritized
-	ThreadParkedLongTerm    ThreadStatus = threads.ThreadParkedLongTerm
-	ThreadBlocked           ThreadStatus = threads.ThreadBlocked
-	ThreadClosed            ThreadStatus = threads.ThreadClosed
+	ThreadParkedLongTerm      ThreadStatus = threads.ThreadParkedLongTerm
+	ThreadBlocked             ThreadStatus = threads.ThreadBlocked
+	ThreadClosed              ThreadStatus = threads.ThreadClosed
 )
 
 // LinkedObject exposes linked object model publicly.
@@ -88,7 +88,6 @@ func NewStore(baseDir string) *Store {
 }
 
 // NewManager creates a new thread manager.
-func NewManager(store *Store, bus any) *Manager {
-	// Note: bus is any to avoid importing sentinel
-	return threads.NewManager(store, nil)
+func NewManager(store *Store) *Manager {
+	return threads.NewManager(store)
 }

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 	"github.com/spf13/cobra"
 )
 

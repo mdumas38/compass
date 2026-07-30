@@ -1,0 +1,2 @@
+IDEA: Local-first review workflow
+Capture the operational decision trail before introducing remote tooling.

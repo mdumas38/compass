@@ -3,9 +3,9 @@ package reconcile
 import (
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/engine"
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/engine"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 )
 
 // Reconciler implements the controller pattern for Compass

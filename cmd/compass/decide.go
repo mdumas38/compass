@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 	"github.com/spf13/cobra"
 )
 
@@ -111,9 +111,8 @@ func runDecideManual(args []string) error {
 		return fmt.Errorf("candidate %s has not been evaluated yet. Run 'compass eval' first.", candidate.ID[:8])
 	}
 
-	if candidate.Status == models.StatusDecided {
-		fmt.Printf("Warning: candidate already decided as '%s'\n", candidate.Decision.Value)
-		fmt.Printf("Overwriting with new decision: %s\n", decisionValue)
+	if candidate.Decision != nil {
+		return storage.ErrDecisionImmutable
 	}
 
 	// Record decision
@@ -183,22 +182,22 @@ func findCandidateByPrefix(store *storage.Storage, prefix string) (*models.Candi
 // ReconcileResult tracks the outcome of applying a single decision
 type ReconcileResult struct {
 	CandidateID string `json:"candidate_id"`
-	Action      string `json:"action"`  // applied, skipped, error
-	Gate        string `json:"gate"`    // pass, block, defer
-	Reason      string `json:"reason"`  // why this action was taken
+	Action      string `json:"action"` // applied, skipped, error
+	Gate        string `json:"gate"`   // pass, block, defer
+	Reason      string `json:"reason"` // why this action was taken
 	PrevGate    string `json:"prev_gate,omitempty"`
 }
 
 // ReconcileReport is the output of a reconciliation run
 type ReconcileReport struct {
-	Evaluator    string            `json:"evaluator"`
-	Timestamp    time.Time         `json:"timestamp"`
-	DryRun       bool              `json:"dry_run"`
-	TotalInput   int               `json:"total_input"`
-	Applied      int               `json:"applied"`
-	Skipped      int               `json:"skipped"`
-	Errors       int               `json:"errors"`
-	Results      []ReconcileResult `json:"results"`
+	Evaluator  string            `json:"evaluator"`
+	Timestamp  time.Time         `json:"timestamp"`
+	DryRun     bool              `json:"dry_run"`
+	TotalInput int               `json:"total_input"`
+	Applied    int               `json:"applied"`
+	Skipped    int               `json:"skipped"`
+	Errors     int               `json:"errors"`
+	Results    []ReconcileResult `json:"results"`
 }
 
 // runDecideFile handles batch reconciliation from evaluator JSON output
