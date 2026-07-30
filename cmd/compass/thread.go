@@ -9,8 +9,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/storage"
-	"github.com/kamiquasi/tools/compass/internal/threads"
+	"github.com/mdumas38/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/threads"
 	"github.com/spf13/cobra"
 )
 

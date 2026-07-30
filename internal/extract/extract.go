@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 // Marker patterns (case-insensitive)

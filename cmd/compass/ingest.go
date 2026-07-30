@@ -6,10 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/kamiquasi/tools/compass/internal/extract"
-	"github.com/kamiquasi/tools/compass/internal/freeform"
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/extract"
+	"github.com/mdumas38/compass/internal/freeform"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 	"github.com/spf13/cobra"
 )
 

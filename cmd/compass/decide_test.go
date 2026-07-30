@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
-	"github.com/kamiquasi/tools/compass/internal/storage"
+	"github.com/mdumas38/compass/internal/models"
+	"github.com/mdumas38/compass/internal/storage"
 )
 
 func TestValidateEvaluatorOutput_Valid(t *testing.T) {

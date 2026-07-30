@@ -1,4 +1,4 @@
-module github.com/kamiquasi/tools/compass
+module github.com/mdumas38/compass
 
 go 1.24.0
 

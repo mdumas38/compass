@@ -5,11 +5,12 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"sync"
 
-	"github.com/kamiquasi/tools/compass/internal/models"
+	"github.com/mdumas38/compass/internal/models"
 )
 
 // Storage handles file-backed persistence for Compass
@@ -17,6 +18,8 @@ type Storage struct {
 	BaseDir string
 	mu      sync.RWMutex
 }
+
+var ErrDecisionImmutable = errors.New("decision is immutable")
 
 // NewStorage creates a new storage instance, initializing directories
 func NewStorage(baseDir string) (*Storage, error) {
@@ -92,7 +95,8 @@ func (s *Storage) LoadInbox() ([]models.IngestEvent, error) {
 
 // CANDIDATES (JSON - Canonical State)
 
-// SaveCandidate saves or updates a candidate file
+// SaveCandidate saves or updates a candidate file.
+// Once recorded, a human decision cannot be replaced or removed.
 func (s *Storage) SaveCandidate(c *models.Candidate) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -100,12 +104,37 @@ func (s *Storage) SaveCandidate(c *models.Candidate) error {
 	filename := c.ID + ".json"
 	path := filepath.Join(s.BaseDir, "candidates", filename)
 
+	if data, err := os.ReadFile(path); err == nil {
+		var existing models.Candidate
+		if err := json.Unmarshal(data, &existing); err != nil {
+			return err
+		}
+		if existing.Decision != nil && !decisionsEqual(existing.Decision, c.Decision) {
+			return ErrDecisionImmutable
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+
 	data, err := json.MarshalIndent(c, "", "  ")
 	if err != nil {
 		return err
 	}
 
 	return os.WriteFile(path, data, 0644)
+}
+
+func decisionsEqual(a, b *models.Decision) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	if a.Value != b.Value || a.Note != b.Note || !a.DecidedAt.Equal(b.DecidedAt) {
+		return false
+	}
+	if a.ThreadID == nil || b.ThreadID == nil {
+		return a.ThreadID == nil && b.ThreadID == nil
+	}
+	return *a.ThreadID == *b.ThreadID
 }
 
 // LoadCandidate loads a candidate by ID

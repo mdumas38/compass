@@ -38,27 +38,47 @@ Each phase produces structured records. Decisions reference their source candida
 ## Usage
 
 ```bash
-# Ingest candidates from a file
-compass ingest candidates.json
+# Ingest candidates from a transcript file
+compass ingest --file notes.txt
 
-# List all candidates
-compass candidate list
+# Evaluate every new candidate against ~/.compass/constraints/active.json
+compass eval
 
-# Score a specific candidate
-compass candidate eval CAND-001
+# Review evaluated candidates interactively
+compass inbox
 
-# Record a decision
+# Inspect a candidate from a script or the terminal
+compass view CAND-001
+
+# Record a human decision
 compass decide CAND-001 keep "Aligns with current focus"
 
-# View all decisions made today
-compass report daily
+# Summarize today's decisions
+compass report --today
 
-# View decisions for a thread
-compass thread show THREAD-01
-
-# Link a candidate to a thread
-compass thread link THREAD-01 --candidate CAND-001
+# Create a thread and link a candidate
+compass thread create --name "Research" --description "Evaluate local-first tooling"
+compass thread link add THREAD-01 candidate CAND-001
 ```
+
+Candidate IDs may be supplied as unambiguous prefixes. `compass inbox` is the interactive review surface; use `compass view <id>` for scriptable readback.
+
+## Clean-clone walkthrough
+
+Prerequisite: Go 1.24.0 or later.
+
+```bash
+git clone https://github.com/mdumas38/compass.git
+cd compass
+go run ./cmd/compass --help
+./scripts/smoke-walkthrough.sh
+```
+
+The smoke test builds Compass into a temporary directory and uses a temporary `HOME`; it does not modify your checkout or normal Compass state. It copies `examples/walkthrough/policy.json` into the temporary policy directory and ingests the synthetic `examples/walkthrough/transcript.txt`.
+
+The walkthrough proves one candidate is ingested and evaluated, records a `keep` decision, rejects a second decision with `decision is immutable`, reports one keep, creates `THREAD-01`, links the candidate, and prints `Compass walkthrough smoke test passed`. The script resolves the repository root from its own path, so it can also be invoked from outside the checkout.
+
+Human decisions are immutable once saved: replacement or removal is rejected at the shared candidate write boundary. Evaluator gate records remain separately mutable because they are not human decisions.
 
 ## Core constraints
 
