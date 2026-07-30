@@ -274,7 +274,7 @@ func TestCreateThreadWithCategorySchema(t *testing.T) {
 
 // TestIDGenerationWithGaps verifies ID generation handles gaps correctly
 func TestIDGenerationWithGaps(t *testing.T) {
-	store := NewStore("test_db_idgen")
+	store := NewStore(t.TempDir())
 	manager := NewManager(store)
 
 	// Create threads THREAD-01 through THREAD-05

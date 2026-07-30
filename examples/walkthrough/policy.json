@@ -1,0 +1,26 @@
+{
+  "positive": [
+    {
+      "id": "local-first",
+      "weight": 20,
+      "description": "Keeps the workflow local and offline-friendly",
+      "match": ["local", "offline"]
+    }
+  ],
+  "negative": [
+    {
+      "id": "cloud-dependency",
+      "weight": -15,
+      "description": "Avoids unnecessary cloud dependencies",
+      "match": ["cloud"]
+    }
+  ],
+  "block": [
+    {
+      "id": "production-access",
+      "weight": 0,
+      "description": "Requires a production credential",
+      "match": ["production credential"]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/charmbracelet/bubbles/table"
 	"github.com/charmbracelet/bubbles/textarea"
@@ -141,6 +142,10 @@ func (m InboxModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case decisionSavedMsg:
 		m.statusMsg = fmt.Sprintf("Decided: %s", msg.value)
 		return m, m.loadCandidates
+
+	case decisionSaveFailedMsg:
+		m.statusMsg = fmt.Sprintf("Decision failed: %v", msg.err)
+		return m, nil
 	}
 
 	return m, nil
@@ -348,6 +353,10 @@ type decisionSavedMsg struct {
 	value models.DecisionValue
 }
 
+type decisionSaveFailedMsg struct {
+	err error
+}
+
 func (m InboxModel) loadCandidates() tea.Msg {
 	candidates, err := m.store.LoadAllCandidates()
 	if err != nil {
@@ -381,13 +390,14 @@ func (m InboxModel) loadCandidates() tea.Msg {
 func (m InboxModel) saveDecision(c *models.Candidate, value models.DecisionValue, note string) tea.Cmd {
 	return func() tea.Msg {
 		c.Decision = &models.Decision{
-			Value: value,
-			Note:  note,
+			Value:     value,
+			Note:      note,
+			DecidedAt: time.Now(),
 		}
 		c.Status = models.StatusDecided
 
 		if err := m.store.SaveCandidate(c); err != nil {
-			return nil
+			return decisionSaveFailedMsg{err: err}
 		}
 
 		return decisionSavedMsg{value: value}
